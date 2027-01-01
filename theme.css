@@ -1,0 +1,19 @@
+/* Краски и шрифты общие для страницы, где собирают подарок, и самого подарка */
+:root{
+  --night:#0e0706;--wood:#1f110b;--glow:#4a2a1a;--ray:#b9804a38;--ray-soft:#b9804a20;
+  --paper:#fff4e4;--paper-deep:#f6e3cb;--ink:#5c0a25;--ink-soft:#7c3a48;--rule:#d8325c;--alarm:#b0122f;
+  --gold:#f3cb7c;--gold-hot:#ffdf9e;--cream:#ffe9e4;--cream-soft:#d9b9a8;--edge:#a0656c;--solid:#000;--good:#2f6b3a;--good-bg:#dcebcf;
+  --body:'Fusion Pixel',Nunito,system-ui,sans-serif;--pixel:'Press Start 2P','Fusion Pixel',Nunito,monospace;--gold-deep:#a8742c;--hand:Pacifico,cursive;
+}
+.rays{position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:
+  conic-gradient(from 118deg at 12% 4%,transparent 0deg,var(--ray) 7deg,transparent 13deg,var(--ray-soft) 19deg,transparent 24deg,var(--ray) 32deg,transparent 41deg,var(--ray-soft) 47deg,transparent 54deg),
+  radial-gradient(circle at 50% 42%,var(--glow) 0,var(--wood) 38%,transparent 66%);
+  -webkit-mask:linear-gradient(var(--solid) 45%,transparent 85%);mask:linear-gradient(var(--solid) 45%,transparent 85%);filter:blur(8px)}
+
+/* Пиксельная рамка: четыре тени без углов дают ступеньку */
+.px{--line:var(--rule);border:0;border-radius:0;box-shadow:0 -4px var(--line),0 4px var(--line),-4px 0 var(--line),4px 0 var(--line)}
+/* Пиксельная кнопка: светлая грань сверху, тёмная снизу, при нажатии продавливается */
+.btn{--line:var(--ink);min-height:50px;padding:10px 20px 14px;border:0;border-radius:0;background:var(--gold);color:var(--ink);font:400 24px/1 var(--body);text-decoration:none;cursor:pointer;
+  box-shadow:0 -4px var(--line),0 4px var(--line),-4px 0 var(--line),4px 0 var(--line),inset 0 4px var(--gold-hot),inset 0 -4px var(--gold-deep)}
+.btn:hover{background:var(--gold-hot)}
+.btn:active{padding:14px 20px 10px;box-shadow:0 -4px var(--line),0 4px var(--line),-4px 0 var(--line),4px 0 var(--line),inset 0 4px var(--gold-deep)}

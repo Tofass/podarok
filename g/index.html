@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Для тебя</title>
+<meta name="description" content="Открой коробку.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e0706">
+<meta property="og:title" content="Для тебя">
+<meta property="og:description" content="Открой коробку.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tofass.github.io/podarok/g/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg">
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../theme.css">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:clip}html{background:var(--night)}
+body{background:none;font-family:var(--body);color:var(--cream)}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+#c:active{cursor:grabbing}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sorry{font-size:20px;position:fixed;inset:0;display:grid;place-content:center;padding:24px;text-align:center}
+/* вопрос написан на такой же открытке, что была на коробке */
+#ask{position:fixed;left:50%;top:50%;width:min(360px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;padding:30px 26px 22px;text-align:center;
+  background:var(--paper);color:var(--ink);box-shadow:0 -4px var(--paper),0 4px var(--paper),-4px 0 var(--paper),4px 0 var(--paper),inset 0 0 0 6px var(--paper),inset 0 0 0 10px var(--rule);
+  opacity:0;transform:translate(-50%,-46%) scale(.94);transition:opacity .3s,transform .3s}
+#ask.in{opacity:1;transform:translate(-50%,-50%)}
+#count{margin:0;font-size:24px;line-height:1;color:var(--ink-soft)}
+#what{margin:10px 0 20px;font:400 16px/1.6 var(--pixel);overflow-wrap:break-word;text-wrap:balance;outline:0}
+#picks{display:grid;gap:16px;padding:0 4px}
+#picks button{--line:var(--edge);min-height:46px;padding:8px 12px 10px;border:0;background:var(--paper-deep);color:var(--ink);font:400 24px/1.1 var(--body);box-shadow:0 -4px var(--line),0 4px var(--line),-4px 0 var(--line),4px 0 var(--line);overflow-wrap:anywhere;cursor:pointer;}
+#picks button:focus-visible{outline-color:var(--rule)}
+@media(hover:hover){#picks button:hover:not(:disabled){--line:var(--rule)}}
+#picks button:active{background:var(--gold)}
+#picks .no{opacity:.55;text-decoration:line-through;cursor:default}
+#picks .yes{background:var(--good-bg);--line:var(--good);color:var(--good)}
+#said{margin:16px 0 0;min-height:1.4em;font-size:24px;line-height:1.2}
+#said.yes{color:var(--good)}
+#more{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));white-space:nowrap;
+  opacity:0;transform:translate(-50%,16px);transition:opacity .6s,transform .6s}
+#more.in{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(orientation:portrait){ /* на телефоне лента сверху, вопрос под ней */
+  #ask{top:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,20px)}
+  #ask.in{transform:translate(-50%,0)}
+}
+@media(prefers-reduced-motion:reduce){#ask,#more{transition:none}}
+</style>
+</head>
+<body>
+<div class="rays"></div>
+<canvas id="c" tabindex="0" role="img" aria-label="Подарочная коробка. Нажми, чтобы открыть"></canvas>
+<section id="ask" aria-labelledby="what" hidden>
+  <p id="count"></p>
+  <h2 id="what" tabindex="-1"></h2>
+  <div id="picks"></div>
+  <p id="said" aria-live="polite"></p>
+</section>
+<a id="more" class="btn" href="../" hidden>Сделать свой подарок</a>
+<script src="../questions.js?v=2"></script>
+<script src="../flowers.js?v=2"></script>
+<script src="../card.js?v=2"></script>
+<script>
+if(location.hash==='#peek'){document.documentElement.style.background='none';document.querySelector('.rays').remove()}
+document.title='Для '+Card.gift.name;
+document.getElementById('c').setAttribute('aria-label',`Подарочная коробка с открыткой «Для ${Card.gift.name}». Нажми, чтобы открыть`);
+if(location.protocol==='file:')document.getElementById('more').href='../index.html';
+addEventListener('hashchange',()=>location.reload()); // в той же вкладке открыли другую ссылку
+</script>
+<script src="../heart.js?v=2"></script>
+<script src="bouquets.js?v=2"></script>
+<script src="gift.js?v=2"></script>
+<script src="quiz.js?v=2"></script>
+<script src="ring.js?v=2"></script>
+</body>
+</html>
