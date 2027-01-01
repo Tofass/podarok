@@ -122,7 +122,7 @@ async function short(c){ // кладём подарок в базу и полу�
   if(sent.code===c)return sent.url;
   try{
     const r=await fetch('api/gift',{method:'POST',headers:{'content-type':'text/plain'},body:c,signal:AbortSignal.timeout(8000)});if(!r.ok)throw 0;
-    const url=new URL('g/'+(await r.json()).id,location.href.split(/[?#]/)[0]).href;sent={code:c,url};return url;
+    const url=new URL('g/'+(await r.json()).id,location.href.split(/[?#]/)[0]).href;sent={code:c,url};Count.made(url);return url;
   }catch{return full(c)}
 }
 $('copy').onclick=async()=>{
@@ -165,5 +165,5 @@ $('edit').onclose=()=>{const k=at;draw();document.querySelector(`.slot[data-k="$
 /* ---------- заголовки из плиток ---------- */
 let pixel=false;
 function tiles(){if(pixel)document.querySelectorAll('main h1,main h2').forEach(h=>{h.classList.add('tiles');mosaic(h,T[h.dataset.t],{tile:h.tagName==='H1'?5:3,left:true,room:h.parentNode.clientWidth})})}
-dress();if(named()||gift.letter||gift.quiz.some(q=>q.right))save();
+Count.menu();dress();if(named()||gift.letter||gift.quiz.some(q=>q.right))save();
 document.fonts.load('64px "Press Start 2P"','Яağ').then(f=>{if(f.length){pixel=true;tiles();let w=innerWidth;addEventListener('resize',()=>{if(w!==innerWidth){w=innerWidth;tiles()}})}}).catch(()=>{});

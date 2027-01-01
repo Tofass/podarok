@@ -17,6 +17,31 @@ async function keep(req,env){
   return json({error:'busy'},503);
 }
 
+// Счётчики: в таблице counts только день, название и число. Ни адресов, ни номеров подарков.
+const COUNTED=['menu','made','open','end','more'];
+const today=()=>new Date(Date.now()+3*36e5).toISOString().slice(0,10); // день по Москве и Стамбулу
+const free=async(kind,req,env)=>(await env.LIMIT.limit({key:kind+(req.headers.get('cf-connecting-ip')||'?')})).success;
+
+async function count(req,env){
+  if(req.method!=='POST')return json({error:'method'},405);
+  if(req.headers.get('origin')!==new URL(req.url).origin)return json({error:'origin'},403);
+  if(!(+req.headers.get('content-length')<=10))return json({error:'size'},413);
+  const what=await req.text();if(!COUNTED.includes(what))return json({error:'format'},400);
+  if(!await free('count:',req,env))return json({error:'slow down'},429);
+  await env.DB.prepare('INSERT INTO counts (day,what,n) VALUES (?,?,1) ON CONFLICT (day,what) DO UPDATE SET n=n+1').bind(today(),what).run();
+  return json({ok:true});
+}
+
+async function stats(req,env){ // пароль лежит в Cloudflare секретом STATS_PASSWORD
+  if(req.method!=='POST')return json({error:'method'},405);
+  if(!env.STATS_PASSWORD||env.STATS_PASSWORD.length<12)return json({error:'no password'},501);
+  if(!await free('stats:',req,env))return json({error:'slow down'},429);
+  if(!(+req.headers.get('content-length')<=1000))return json({error:'size'},413);
+  const hash=s=>crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)),[a,b]=await Promise.all([hash(await req.text()),hash(env.STATS_PASSWORD)]);
+  if(!crypto.subtle.timingSafeEqual(a,b))return json({error:'password'},403);
+  return json({today:today(),rows:(await env.DB.prepare('SELECT day,what,n FROM counts ORDER BY day').all()).results});
+}
+
 async function show(id,req,env){
   const {origin}=new URL(req.url),row=await env.DB.prepare('SELECT code FROM gifts WHERE id=?').bind(id).first();
   if(!row)return missing();
@@ -37,6 +62,8 @@ export default{
     const {pathname}=new URL(req.url),m=/^\/g\/([a-z0-9]{6})$/.exec(pathname);
     try{
       if(pathname==='/api/gift')return await keep(req,env);
+      if(pathname==='/api/count')return await count(req,env);
+      if(pathname==='/api/stats')return await stats(req,env);
       if(m&&(req.method==='GET'||req.method==='HEAD'))return await show(m[1],req,env);
     }catch(e){console.error(e);return json({error:'server'},500)}
     return missing();
