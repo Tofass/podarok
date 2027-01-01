@@ -8,7 +8,7 @@ let gift={label:'',to:'her',lang:inHash()||guess(),set:Card.USUAL.map(b=>({...b}
 const topUp=()=>{for(let k=0;k<pool.length&&gift.quiz.length<Card.MOST;k++)if(!gift.quiz.some(q=>q.ask===pool[k][0]))gift.quiz.push(fresh(k))};
 try{
   const d=JSON.parse(localStorage.getItem(KEY));
-  if(d&&LANGS.includes(d.gift.lang)&&Array.isArray(d.gift.quiz)&&Card.parseSet(d.gift.set.map(Card.token)).length===10){gift=d.gift;looks=d.looks||{}}
+  if(d&&LANGS.includes(d.gift.lang)&&Array.isArray(d.gift.quiz)&&Card.parseSet(d.gift.set.map(Card.token)).length===10){gift={...d.gift,to:'her'};looks=d.looks||{}} // «Парню» пока убрано, в старых черновиках оно могло остаться
 }catch{}
 speak(gift.lang);if(!gift.quiz.length&&!gift.label)topUp();if(!gift.label)gift.label=T.start;
 const named=()=>{const s=Card.cleanLabel(gift.label).trim();return s===T.start.trim()?'':s}; // одно «Для» без продолжения надписью не считаем
@@ -83,7 +83,6 @@ $('add').onclick=()=>{
 /* ---------- надпись, кому, язык ---------- */
 $('label').maxLength=Card.LABEL;$('label').value=gift.label;
 $('label').oninput=()=>{gift.label=Card.cleanLabel($('label').value);$('label-bad').hidden=true;$('label').removeAttribute('aria-invalid');write();edited()};
-document.querySelectorAll('[name=to]').forEach(r=>{r.checked=r.value===gift.to;r.onchange=()=>{gift.to=r.value;edited()}});
 document.querySelectorAll('[name=lang]').forEach(r=>r.onchange=()=>translate(r.value));
 function translate(l){ // готовые вопросы и ответы переводим, своё оставляем как есть
   const from=pool,blank=!named();speak(l);if(blank)$('label').value=gift.label=T.start; // «Для» меняем на начало на новом языке

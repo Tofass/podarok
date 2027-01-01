@@ -3,7 +3,7 @@ const WORDS_OF={
   ru:{
     title:'Подари букеты с вопросами',h1:'Букеты за верные ответы',lead:'Придумай надпись, задай вопросы о вас двоих и отправь ссылку.',
     label:'Что написать на подарке?',start:'Для ',sample:'Для…',tip:'Любая надпись, до 32 знаков.',nolabel:'Придумай надпись',
-    to:'Кому даришь?',her:'Девушке',him:'Парню',box:'Подарочная коробка с открыткой',
+    box:'Подарочная коробка с открыткой',
     h2q:'Вопросы и букеты',leadq:'Впиши правильные ответы. Нажми на букет, чтобы поменять цветы.',plain:'Без вопросов все десять букетов вылетят сразу.',add:'Добавить вопрос',
     h2l:'Ссылка на подарок',leadl:'По ней откроется только подарок, без этой страницы.',copy:'Скопировать ссылку',look:'Проверить самому',
     n:n=>'Вопрос '+n,drop:'Убрать',dropn:n=>'Убрать вопрос '+n,q:'Вопрос',own:'Свой вопрос',ownq:'Твой вопрос',right:'Правильный ответ',wrong:'Неправильный',wrong2:'Ещё неправильный',
@@ -16,7 +16,7 @@ const WORDS_OF={
   tr:{
     title:'Sorulu buket hediye et',h1:'Doğru cevaba bir buket',lead:'Hediyenin yazısını yaz, ikiniz hakkında sorular sor ve bağlantıyı gönder.',
     label:'Hediyenin üstünde ne yazsın?',start:'',sample:'… için',tip:'İstediğini yaz, en fazla 32 karakter.',nolabel:'Bir yazı ekle',
-    to:'Kime hediye ediyorsun?',her:'Kız arkadaşıma',him:'Erkek arkadaşıma',box:'Kartlı hediye kutusu',
+    box:'Kartlı hediye kutusu',
     h2q:'Sorular ve buketler',leadq:'Doğru cevapları yaz. Çiçekleri değiştirmek için bukete dokun.',plain:'Soru olmazsa on buketin hepsi birden çıkar.',add:'Soru ekle',
     h2l:'Hediye bağlantısı',leadl:'Bu bağlantı yalnızca hediyeyi açar, bu sayfayı göstermez.',copy:'Bağlantıyı kopyala',look:'Kendin dene',
     n:n=>'Soru '+n,drop:'Kaldır',dropn:n=>n+'. soruyu kaldır',q:'Soru',own:'Kendi sorum',ownq:'Senin sorun',right:'Doğru cevap',wrong:'Yanlış cevap',wrong2:'Bir yanlış cevap daha',
@@ -29,7 +29,7 @@ const WORDS_OF={
   en:{
     title:'Send bouquets with questions',h1:'Bouquets for right answers',lead:'Write the label, ask questions about the two of you and send the link.',
     label:'What should the gift say?',start:'For ',sample:'For…',tip:'Anything you like, up to 32 characters.',nolabel:'Write a label',
-    to:'Who is it for?',her:'My girlfriend',him:'My boyfriend',box:'Gift box with a card',
+    box:'Gift box with a card',
     h2q:'Questions and bouquets',leadq:'Fill in the right answers. Tap a bouquet to change its flowers.',plain:'With no questions, all ten bouquets fly out at once.',add:'Add a question',
     h2l:'Gift link',leadl:'It opens only the gift, not this page.',copy:'Copy the link',look:'Try it yourself',
     n:n=>'Question '+n,drop:'Remove',dropn:n=>'Remove question '+n,q:'Question',own:'My own question',ownq:'Your question',right:'Right answer',wrong:'Wrong answer',wrong2:'Another wrong answer',
