@@ -10,7 +10,8 @@ try{
   const d=JSON.parse(localStorage.getItem(KEY));
   if(d&&LANGS.includes(d.gift.lang)&&Array.isArray(d.gift.quiz)&&Card.parseSet(d.gift.set.map(Card.token)).length===10){gift=d.gift;looks=d.looks||{}}
 }catch{}
-speak(gift.lang);if(!gift.quiz.length&&!gift.label)topUp();
+speak(gift.lang);if(!gift.quiz.length&&!gift.label)topUp();if(!gift.label)gift.label=T.start;
+const named=()=>{const s=Card.cleanLabel(gift.label).trim();return s===T.start.trim()?'':s}; // одно «Для» без продолжения надписью не считаем
 const save=()=>{
   const used=new Set(gift.set.map(Card.token));for(const k in looks)if(!used.has(k))delete looks[k]; // картинки ненужных букетов не копим
   try{localStorage.setItem(KEY,JSON.stringify({gift,looks}))}catch{}
@@ -26,7 +27,7 @@ const fitBox=()=>{$('stage').style.transform=`scale(${$('stage').parentNode.clie
 fitBox();addEventListener('resize',fitBox);
 let turn=0;
 async function write(){
-  const n=++turn,who=Card.cleanLabel(gift.label).trim()||T.nobody;await Card.font(who);if(n!==turn)return;
+  const n=++turn,who=named()||T.nobody;await Card.font(who);if(n!==turn)return;
   const g=$('card').getContext('2d'),p=g.createImageData(Card.W,Card.H),ink=[92,10,37]; // = --ink
   Card.dots(who).forEach((v,i)=>{if(v)p.data.set([...ink,255],i*4)});g.putImageData(p,0,0);
 }
@@ -85,7 +86,7 @@ $('label').oninput=()=>{gift.label=Card.cleanLabel($('label').value);$('label-ba
 document.querySelectorAll('[name=to]').forEach(r=>{r.checked=r.value===gift.to;r.onchange=()=>{gift.to=r.value;edited()}});
 document.querySelectorAll('[name=lang]').forEach(r=>r.onchange=()=>translate(r.value));
 function translate(l){ // готовые вопросы и ответы переводим, своё оставляем как есть
-  const from=pool;speak(l);
+  const from=pool,blank=!named();speak(l);if(blank)$('label').value=gift.label=T.start; // «Для» меняем на начало на новом языке
   gift.quiz.forEach(q=>{const k=from.findIndex(p=>p[0]===q.ask);if(k<0)return;q.ask=pool[k][0];q.wrong=q.wrong.map(w=>{const j=from[k].indexOf(w,1);return j>0?pool[k][j]:w})});
   gift.lang=l;dress();edited();
 }
@@ -102,7 +103,7 @@ addEventListener('hashchange',()=>{const l=inHash();if(l&&l!==gift.lang)translat
 function edited(){save();$('state').textContent='';$('link').hidden=true}
 function code(){ // null, если чего-то не хватает: показываем, чего именно
   checked=true;const lis=[...$('list').children];gift.quiz.forEach((q,i)=>mark(lis[i],q));
-  const noName=!gift.label.trim(),left=gift.quiz.filter(wrongOf).length;
+  const noName=!named(),left=gift.quiz.filter(wrongOf).length;
   $('label-bad').hidden=!noName;if(noName)$('label').setAttribute('aria-invalid','true');
   if(noName||left){
     $('state').textContent=noName?T.first:T.left(left);
@@ -160,5 +161,5 @@ $('edit').onclose=()=>{const k=at;draw();document.querySelector(`.slot[data-k="$
 /* ---------- заголовки из плиток ---------- */
 let pixel=false;
 function tiles(){if(pixel)document.querySelectorAll('main h1,main h2').forEach(h=>{h.classList.add('tiles');mosaic(h,T[h.dataset.t],{tile:h.tagName==='H1'?5:3,left:true,room:h.parentNode.clientWidth})})}
-dress();if(gift.label||gift.quiz.some(q=>q.right))save();
+dress();if(named()||gift.quiz.some(q=>q.right))save();
 document.fonts.load('64px "Press Start 2P"','Яağ').then(f=>{if(f.length){pixel=true;tiles();let w=innerWidth;addEventListener('resize',()=>{if(w!==innerWidth){w=innerWidth;tiles()}})}}).catch(()=>{});
