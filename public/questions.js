@@ -1,0 +1,47 @@
+// Готовые вопросы: [вопрос, неправильный, неправильный, запасной]. Правильный ответ вписывает тот, кто дарит.
+// Запасной встаёт на место неправильного, если тот вдруг совпал с правильным.
+// В подарке хранится номер вопроса, поэтому новые добавляй только в конец и сразу на всех языках, старые не меняй.
+const QUESTIONS={
+  ru:[
+    ['Где мы познакомились?','В очереди за кофе','В поезде','На чужом дне рождения'],
+    ['Кто написал первым?','Нас свели друзья','Мы написали одновременно','Уже никто не помнит'],
+    ['Куда мы пошли на первое свидание?','В музей','На каток','В боулинг'],
+    ['Какая песня наша?','Миллион алых роз','Седая ночь','Катюша'],
+    ['Что мне больше всего нравится в тебе?','Твоя пунктуальность','Твой почерк','Твоя походка'],
+    ['Как я называю тебя, когда скучаю?','Солнышко','Зайка','Рыбка'],
+    ['Что мы чаще всего едим вместе?','Пельмени','Салат «Цезарь»','Блины'],
+    ['Что мы любим смотреть вдвоём?','Кулинарные шоу','Футбол','Фильмы о природе'],
+    ['Куда мы хотим поехать вместе?','В Исландию','В Египет','В Норвегию'],
+    ['Когда мы впервые поцеловались?','Под Новый год','В твой день рождения','Через полгода'],
+    ['Какая моя привычка тебя смешит?','Петь в душе','Всё терять','Говорить во сне'],
+    ['Чем мы займёмся в выходной?','Поедем на природу','Пойдём в кино','Будем спать до обеда'],
+  ],
+  tr:[
+    ['Nerede tanıştık?','Kahve kuyruğunda','Trende','Bir doğum gününde'],
+    ['İlk kim yazdı?','Bizi arkadaşlar tanıştırdı','Aynı anda yazdık','Kimse hatırlamıyor'],
+    ['İlk buluşmamızda nereye gittik?','Müzeye','Buz pistine','Bowlinge'],
+    ['Bizim şarkımız hangisi?','Şımarık','Gülpembe','Fikrimin İnce Gülü'],
+    ['Sende en çok neyi seviyorum?','Dakikliğini','El yazını','Yürüyüşünü'],
+    ['Seni özleyince sana ne derim?','Güneşim','Meleğim','Tatlım'],
+    ['Birlikte en çok ne yiyoruz?','Mantı','Sezar salata','Gözleme'],
+    ['Birlikte ne izlemeyi seviyoruz?','Yemek programları','Futbol','Doğa belgeselleri'],
+    ['Birlikte nereye gitmek istiyoruz?','İzlanda’ya','Mısır’a','Norveç’e'],
+    ['İlk ne zaman öpüştük?','Yılbaşında','Senin doğum gününde','Altı ay sonra'],
+    ['Hangi huyum seni güldürüyor?','Duşta şarkı söylemem','Her şeyi kaybetmem','Uykumda konuşmam'],
+    ['Hafta sonu ne yapacağız?','Doğaya çıkacağız','Sinemaya gideceğiz','Öğlene kadar uyuyacağız'],
+  ],
+  en:[
+    ['Where did we meet?','In a coffee queue','On a train','At a birthday party'],
+    ['Who texted first?','Friends set us up','We both texted at once','Nobody remembers'],
+    ['Where was our first date?','At a museum','At an ice rink','At a bowling alley'],
+    ['Which song is ours?','Yesterday','Dancing Queen','Bohemian Rhapsody'],
+    ['What do I like most about you?','You are always on time','Your handwriting','The way you walk'],
+    ['What do I call you when I miss you?','Sunshine','Honey','Angel'],
+    ['What do we eat together most often?','Pancakes','Caesar salad','Tacos'],
+    ['What do we love watching together?','Cooking shows','Football','Nature films'],
+    ['Where do we want to travel together?','To Iceland','To Egypt','To Norway'],
+    ['When did we first kiss?','On New Year’s Eve','On your birthday','Six months in'],
+    ['Which habit of mine makes you laugh?','Singing in the shower','Losing everything','Talking in my sleep'],
+    ['What are we doing this weekend?','Going to the countryside','Going to the cinema','Sleeping until noon'],
+  ],
+};

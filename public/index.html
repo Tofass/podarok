@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Подари букеты с вопросами</title>
+<meta name="description" content="Придумай надпись и вопросы о вас двоих и отправь ссылку. За каждый верный ответ вылетает букет.">
+<meta name="theme-color" content="#0e0706">
+<meta property="og:title" content="Подари букеты с вопросами">
+<meta property="og:description" content="Придумай надпись и вопросы о вас двоих и отправь ссылку.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://podarok.to-ffaass.workers.dev/g/preview.png">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="fonts.css?v=5">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="make.css?v=5">
+</head>
+<body>
+<div class="rays"></div>
+<main>
+  <fieldset class="langs who">
+    <legend class="sr">Язык · Dil · Language</legend>
+    <label><input type="radio" name="lang" value="ru" checked><span lang="ru">Русский</span></label>
+    <label><input type="radio" name="lang" value="tr"><span lang="tr">Türkçe</span></label>
+    <label><input type="radio" name="lang" value="en"><span lang="en">English</span></label>
+  </fieldset>
+  <section class="top">
+    <div class="words">
+      <h1 data-t="h1">Букеты за верные ответы</h1>
+      <p class="lead" data-t="lead">Придумай надпись, задай вопросы о вас двоих и отправь ссылку.</p>
+      <div class="field">
+        <label for="label" data-t="label">Что написать на подарке?</label>
+        <div class="pre px"><input id="label" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-describedby="label-tip label-bad"></div>
+        <p id="label-tip" class="tip" data-t="tip">Любая надпись, до 32 знаков.</p>
+        <p id="label-bad" class="bad" data-t="nolabel" hidden></p>
+      </div>
+      <fieldset class="who">
+        <legend data-t="to">Кому даришь?</legend>
+        <label><input type="radio" name="to" value="her" checked><span data-t="her">Девушке</span></label>
+        <label><input type="radio" name="to" value="him"><span data-t="him">Парню</span></label>
+      </fieldset>
+    </div>
+    <div class="box"><div id="stage"><img src="img/box.webp" width="625" height="650" alt="Подарочная коробка с открыткой"><canvas id="card" width="132" height="84" aria-hidden="true"></canvas></div></div>
+  </section>
+
+  <section>
+    <h2 data-t="h2q">Вопросы и букеты</h2>
+    <p class="lead" data-t="leadq">Впиши правильные ответы. Нажми на букет, чтобы поменять цветы.</p>
+    <ol id="list"></ol>
+    <div id="plain" class="paper" hidden><p data-t="plain">Без вопросов все десять букетов вылетят сразу.</p><div class="slots"></div></div>
+    <button type="button" id="add" class="btn line" data-t="add">Добавить вопрос</button>
+  </section>
+
+  <section class="send">
+    <h2 data-t="h2l">Ссылка на подарок</h2>
+    <p class="lead" data-t="leadl">По ней откроется только подарок, без этой страницы.</p>
+    <div class="acts"><button type="button" id="copy" class="btn" data-t="copy">Скопировать ссылку</button><button type="button" id="look" class="btn line" data-t="look">Посмотреть подарок</button></div>
+    <p id="state" aria-live="polite"></p>
+    <input id="link" class="px" readonly data-a="h2l" aria-label="Ссылка на подарок" hidden>
+  </section>
+</main>
+
+<template id="q"><li class="paper">
+  <div class="qtop"><div><h3></h3><button type="button" class="drop" data-t="drop">Убрать</button></div><div class="slots"></div></div>
+  <label class="f"><span data-t="q">Вопрос</span><b class="sel"><i aria-hidden="true"></i><select></select></b></label>
+  <label class="f own" hidden><span data-t="ownq">Твой вопрос</span><input class="ask"></label>
+  <label class="f"><span data-t="right">Правильный ответ</span><input class="right"></label>
+  <p class="bad" hidden></p>
+  <div class="two"><label class="f"><span data-t="wrong">Неправильный</span><input class="wrong"></label><label class="f"><span data-t="wrong2">Ещё неправильный</span><input class="wrong"></label></div>
+</li></template>
+
+<dialog id="edit" aria-labelledby="edit-h">
+  <div class="view"><iframe id="peek" title="Как выглядит букет" tabindex="-1"></iframe></div>
+  <div class="tools">
+    <h2 id="edit-h" data-t="edit">Собери букет</h2>
+    <fieldset><legend data-t="form">Форма</legend><div id="forms"></div></fieldset>
+    <fieldset><legend data-t="flowers">Цветы, до трёх видов</legend><div id="flowers"></div></fieldset>
+    <div class="acts"><button type="button" id="done" class="btn" data-t="done">Готово</button><button type="button" id="usual" class="btn line" data-t="usual">Сбросить</button></div>
+  </div>
+</dialog>
+<noscript><p class="lead">Чтобы собрать подарок, включи JavaScript.</p></noscript>
+<script src="words.js?v=5"></script>
+<script src="questions.js?v=5"></script>
+<script src="flowers.js?v=5"></script>
+<script src="short.js?v=5"></script>
+<script src="card.js?v=5"></script>
+<script src="mosaic.js?v=5"></script>
+<script src="make.js?v=5"></script>
+</body>
+</html>

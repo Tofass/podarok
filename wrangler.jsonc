@@ -1,0 +1,10 @@
+{
+  "name": "podarok",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {"directory": "public", "binding": "ASSETS"},
+  "d1_databases": [{"binding": "DB", "database_name": "podarok-db", "database_id": "5a361721-0105-42f8-8243-142db9ad089f"}],
+  "ratelimits": [{"name": "LIMIT", "namespace_id": "74101", "simple": {"limit": 20, "period": 60}}],
+  "observability": {"enabled": true}
+}

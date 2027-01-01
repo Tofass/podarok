@@ -10,12 +10,12 @@
 <meta property="og:title" content="Для тебя">
 <meta property="og:description" content="Открой коробку.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://tofass.github.io/podarok/g/preview.png">
+<meta property="og:image" content="https://podarok.to-ffaass.workers.dev/g/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../icon.svg">
-<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../fonts.css?v=5">
 <link rel="stylesheet" href="../theme.css">
 <style>
 *{box-sizing:border-box}
@@ -41,9 +41,10 @@ body{background:none;font-family:var(--body);color:var(--cream)}
 #picks .yes{background:var(--good-bg);--line:var(--good);color:var(--good)}
 #said{margin:16px 0 0;min-height:1.4em;font-size:24px;line-height:1.2}
 #said.yes{color:var(--good)}
-#more{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));white-space:nowrap;
-  opacity:0;transform:translate(-50%,16px);transition:opacity .6s,transform .6s}
-#more.in{opacity:1;transform:translate(-50%,0)}
+/* в углу, чтобы не закрывала букеты */
+#more{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));white-space:nowrap;min-height:44px;padding:8px 14px 12px;
+  opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+#more.in{opacity:1;transform:none}
 [hidden]{display:none!important}
 @media(orientation:portrait){ /* на телефоне лента сверху, вопрос под ней */
   #ask{top:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,20px)}
@@ -62,20 +63,23 @@ body{background:none;font-family:var(--body);color:var(--cream)}
   <p id="said" aria-live="polite"></p>
 </section>
 <a id="more" class="btn" href="../" hidden>Сделать свой подарок</a>
-<script src="../questions.js?v=2"></script>
-<script src="../flowers.js?v=2"></script>
-<script src="../card.js?v=2"></script>
+<script src="../words.js?v=5"></script>
+<script src="../questions.js?v=5"></script>
+<script src="../flowers.js?v=5"></script>
+<script src="../short.js?v=5"></script>
+<script src="../card.js?v=5"></script>
 <script>
 if(location.hash==='#peek'){document.documentElement.style.background='none';document.querySelector('.rays').remove()}
-document.title='Для '+Card.gift.name;
-document.getElementById('c').setAttribute('aria-label',`Подарочная коробка с открыткой «Для ${Card.gift.name}». Нажми, чтобы открыть`);
-if(location.protocol==='file:')document.getElementById('more').href='../index.html';
+const TEXT=WORDS_OF[Card.gift.lang],more=document.getElementById('more');
+document.documentElement.lang=Card.gift.lang;document.title=Card.gift.label;
+document.getElementById('c').setAttribute('aria-label',TEXT.open(Card.gift.label));
+more.textContent=TEXT.more;more.href=(location.protocol==='file:'?'../index.html':'../')+'#'+Card.gift.lang;
 addEventListener('hashchange',()=>location.reload()); // в той же вкладке открыли другую ссылку
 </script>
 <script src="../heart.js?v=2"></script>
 <script src="bouquets.js?v=2"></script>
-<script src="gift.js?v=2"></script>
-<script src="quiz.js?v=2"></script>
-<script src="ring.js?v=2"></script>
+<script src="gift.js?v=5"></script>
+<script src="quiz.js?v=5"></script>
+<script src="ring.js?v=5"></script>
 </body>
 </html>

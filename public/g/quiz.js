@@ -1,12 +1,12 @@
 // Вопросы внутри подарка. Верный ответ выпускает букеты (give), после последнего зажигается вся лента (finale).
 const Quiz=(()=>{
   const list=Card.gift.quiz,on=list.length>0,$=id=>document.getElementById(id);
-  const YES=['Верно!','Именно так!','В точку!','Ну конечно!','Так и есть!'],NO=['Почти! Попробуй ещё раз','Не-а, но ты уже близко','Хорошая шутка. А если честно?'];
+  const YES=TEXT.yes,NO=TEXT.no;
   const mixed=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   let at=0,hooks=null;
   function ask(){
     const q=list[at],box=$('ask'),said=$('said');
-    $('count').textContent=`Вопрос ${at+1} из ${list.length}`;$('what').textContent=q.ask;said.textContent='';said.className='';
+    $('count').textContent=TEXT.of(at+1,list.length);$('what').textContent=q.ask;said.textContent='';said.className='';
     $('picks').replaceChildren(...mixed([q.right,...q.wrong]).map(t=>{
       const b=document.createElement('button');b.type='button';b.textContent=t;
       b.onclick=()=>{

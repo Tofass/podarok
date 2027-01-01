@@ -11,7 +11,7 @@ const LEAF=0,RIBBON=1,PAPER=2,SPRAY=3,BLOOM=4;
 const LOVE=['mən səni sevirəm ♥','seni seviyorum ♥','я тебя люблю ♥','i love you ♥'];
 // везде только признание на четырёх языках: листья, ленты, бумага, мелкие цветочки и четыре вида цветов
 const WORDS=[LOVE[3],LOVE[2],LOVE.join(' ')+' ','*',...LOVE];
-const EDGES='/\\|-_=()<>^v~LJTYr7',FALL='я тебя люблю ♥'; // знаки для контуров; надпись на летящих лепестках
+const EDGES='/\\|-_=()<>^v~LJTYr7',FALL=TEXT.love; // знаки для контуров; надпись на летящих лепестках
 const glyphs=[...FALL,...new Set([...WORDS.join(''),...EDGES,'♥'])],codeOf=new Map(glyphs.map((c,i)=>[c,i]));
 // строка = материал, в клетке номер буквы и длина фразы
 const ROWS=WORDS.length,phrases=new Uint8Array(64*ROWS*4);
@@ -480,7 +480,7 @@ function poseBox(time){
 const dropYard=()=>{if(yard){Object.values(yard).forEach(drop);drop(gift.fg);drop(gift.bg);yard=null;gift.drawn=false}};
 function unwrap(){ // открыть коробку
   if(gift.open)return;gift.open=true;if(calm)party=99;
-  cv.style.cursor='';cv.setAttribute('aria-label','Букеты из признаний в любви');
+  cv.style.cursor='';cv.setAttribute('aria-label',TEXT.ring);
 }
 
 /* ---------- гирлянда ---------- */

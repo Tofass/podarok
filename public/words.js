@@ -1,0 +1,43 @@
+// Все надписи на трёх языках. Язык записан в самом подарке.
+const WORDS_OF={
+  ru:{
+    title:'Подари букеты с вопросами',h1:'Букеты за верные ответы',lead:'Придумай надпись, задай вопросы о вас двоих и отправь ссылку.',
+    label:'Что написать на подарке?',sample:'Для Алины',tip:'Любая надпись, до 32 знаков.',nolabel:'Придумай надпись',
+    to:'Кому даришь?',her:'Девушке',him:'Парню',box:'Подарочная коробка с открыткой',
+    h2q:'Вопросы и букеты',leadq:'Впиши правильные ответы. Нажми на букет, чтобы поменять цветы.',plain:'Без вопросов все десять букетов вылетят сразу.',add:'Добавить вопрос',
+    h2l:'Ссылка на подарок',leadl:'По ней откроется только подарок, без этой страницы.',copy:'Скопировать ссылку',look:'Посмотреть подарок',
+    n:n=>'Вопрос '+n,drop:'Убрать',dropn:n=>'Убрать вопрос '+n,q:'Вопрос',own:'Свой вопрос',ownq:'Твой вопрос',right:'Правильный ответ',wrong:'Неправильный',wrong2:'Ещё неправильный',
+    change:'Поменять букет. ',noask:'Впиши вопрос',noright:'Впиши правильный ответ',nowrong:'Нужен хотя бы один неправильный ответ',same:'Ответы не должны повторяться',
+    first:'Сначала придумай надпись для подарка.',left:n=>`Осталось заполнить вопросов: ${n}. Лишние можно убрать.`,wait:'Готовлю ссылку…',copied:'Ссылка скопирована. Осталось отправить.',byhand:'Скопируй ссылку из поля ниже.',
+    edit:'Собери букет',form:'Форма',flowers:'Цветы, до трёх видов',done:'Готово',usual:'Сбросить',peek:'Как выглядит букет',
+    nobody:'Для тебя',open:s=>`Подарочная коробка с открыткой «${s}». Нажми, чтобы открыть`,ring:'Букеты из признаний в любви',love:'я тебя люблю ♥',
+    of:(a,b)=>`Вопрос ${a} из ${b}`,yes:['Верно!','Именно так!','В точку!','Ну конечно!','Так и есть!'],no:['Почти! Попробуй ещё раз','Нет, но ты уже близко','Не то. Подумай ещё'],more:'Сделать свой подарок',
+  },
+  tr:{
+    title:'Sorulu buket hediye et',h1:'Doğru cevaba bir buket',lead:'Hediyenin yazısını yaz, ikiniz hakkında sorular sor ve bağlantıyı gönder.',
+    label:'Hediyenin üstünde ne yazsın?',sample:'Elif için',tip:'İstediğini yaz, en fazla 32 karakter.',nolabel:'Bir yazı ekle',
+    to:'Kime hediye ediyorsun?',her:'Kız arkadaşıma',him:'Erkek arkadaşıma',box:'Kartlı hediye kutusu',
+    h2q:'Sorular ve buketler',leadq:'Doğru cevapları yaz. Çiçekleri değiştirmek için bukete dokun.',plain:'Soru olmazsa on buketin hepsi birden çıkar.',add:'Soru ekle',
+    h2l:'Hediye bağlantısı',leadl:'Bu bağlantı yalnızca hediyeyi açar, bu sayfayı göstermez.',copy:'Bağlantıyı kopyala',look:'Hediyeye bak',
+    n:n=>'Soru '+n,drop:'Kaldır',dropn:n=>n+'. soruyu kaldır',q:'Soru',own:'Kendi sorum',ownq:'Senin sorun',right:'Doğru cevap',wrong:'Yanlış cevap',wrong2:'Bir yanlış cevap daha',
+    change:'Buketi değiştir. ',noask:'Soruyu yaz',noright:'Doğru cevabı yaz',nowrong:'En az bir yanlış cevap gerekli',same:'Cevaplar aynı olamaz',
+    first:'Önce hediyenin yazısını yaz.',left:n=>`Doldurulacak soru sayısı: ${n}. Fazla olanları kaldırabilirsin.`,wait:'Bağlantı hazırlanıyor…',copied:'Bağlantı kopyalandı. Şimdi gönder.',byhand:'Bağlantıyı aşağıdaki kutudan kopyala.',
+    edit:'Buketi hazırla',form:'Şekil',flowers:'Çiçekler, en fazla üç çeşit',done:'Tamam',usual:'Sıfırla',peek:'Buketin görünümü',
+    nobody:'Senin için',open:s=>`Üzerinde «${s}» yazan hediye kutusu. Açmak için dokun`,ring:'Aşk sözlerinden buketler',love:'seni seviyorum ♥',
+    of:(a,b)=>`Soru ${a} / ${b}`,yes:['Doğru!','Aynen öyle!','Tam isabet!','Tabii ki!','Bildin!'],no:['Az kaldı! Bir daha dene','Hayır, ama yaklaştın','Değil. Biraz daha düşün'],more:'Sen de hediye hazırla',
+  },
+  en:{
+    title:'Send bouquets with questions',h1:'Bouquets for right answers',lead:'Write the label, ask questions about the two of you and send the link.',
+    label:'What should the gift say?',sample:'For Emma',tip:'Anything you like, up to 32 characters.',nolabel:'Write a label',
+    to:'Who is it for?',her:'My girlfriend',him:'My boyfriend',box:'Gift box with a card',
+    h2q:'Questions and bouquets',leadq:'Fill in the right answers. Tap a bouquet to change its flowers.',plain:'With no questions, all ten bouquets fly out at once.',add:'Add a question',
+    h2l:'Gift link',leadl:'It opens only the gift, not this page.',copy:'Copy the link',look:'View the gift',
+    n:n=>'Question '+n,drop:'Remove',dropn:n=>'Remove question '+n,q:'Question',own:'My own question',ownq:'Your question',right:'Right answer',wrong:'Wrong answer',wrong2:'Another wrong answer',
+    change:'Change the bouquet. ',noask:'Write the question',noright:'Write the right answer',nowrong:'Add at least one wrong answer',same:'Answers must be different',
+    first:'Write the label for the gift first.',left:n=>`Questions left to fill in: ${n}. You can remove the extra ones.`,wait:'Making the link…',copied:'Link copied. Now send it.',byhand:'Copy the link from the field below.',
+    edit:'Build a bouquet',form:'Shape',flowers:'Flowers, up to three kinds',done:'Done',usual:'Reset',peek:'Bouquet preview',
+    nobody:'For you',open:s=>`Gift box with a card that says “${s}”. Tap to open`,ring:'Bouquets made of love notes',love:'i love you ♥',
+    of:(a,b)=>`Question ${a} of ${b}`,yes:['Correct!','Exactly!','Spot on!','Of course!','That’s it!'],no:['Almost! Try again','No, but you are close','Not that one. Think again'],more:'Make your own gift',
+  },
+};
+const LANGS=Object.keys(WORDS_OF);

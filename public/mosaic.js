@@ -1,7 +1,7 @@
 // Рисует надпись плитками-стразами. Сам текст остаётся доступным для программ чтения с экрана.
 function mosaic(el,text,{lines=2,tile=4,left=false,room=Math.min(innerWidth-32,900)}={}){
-  // шрифт с пиксельным рисунком знает только латиницу и русские буквы
-  const own=/^[\x20-\x7eА-Яа-яЁё]*$/.test(text);
+  // шрифт с пиксельным рисунком знает только латиницу, турецкие и русские буквы
+  const own=/^[\x20-\x7eА-Яа-яЁёçÇğĞıİöÖşŞüÜ’]*$/.test(text);
   const rows=own?8:17,size=own?tile:tile*.65; // у пиксельного шрифта одна плитка — ровно один пиксель буквы
   const font=own?'64px "Press Start 2P",monospace':'800 16px Nunito,system-ui,"Noto Sans",sans-serif';
   const z=own?8:1; // буквы рисуем крупно и берём центр каждого пикселя

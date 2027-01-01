@@ -19,20 +19,24 @@ button{cursor:pointer}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:32px;align-items:center}
 .field{margin-top:28px}
 .field>label,.who legend{display:block;padding:0;margin-bottom:12px;font-weight:700}
-.pre{display:flex;align-items:center;--line:var(--gold);max-width:420px;margin:0 4px;background:var(--paper);color:var(--ink);padding-left:16px}
+.pre{display:flex;align-items:center;--line:var(--gold);max-width:420px;margin:0 4px;background:var(--paper);color:var(--ink)}
 .pre:focus-within{outline:3px solid var(--gold);outline-offset:2px}
-.pre span{font:400 16px/1 var(--pixel)}
-.pre input{flex:1;min-width:0;height:54px;padding:0 14px 0 14px;border:0;background:none;font:400 16px/1 var(--pixel);outline:0}
+.pre input{flex:1;min-width:0;height:54px;padding:0 16px;border:0;background:none;font:400 16px/1 var(--pixel);outline:0}
 .pre input::placeholder{color:var(--ink-soft);opacity:.55}
 .tip{margin-top:14px;font-size:24px;color:var(--cream-soft)}
 .bad{margin-top:8px;font-size:24px;color:var(--gold-hot)}
 .paper .bad{margin-top:-6px;color:var(--alarm)}
 .who{margin:22px 0 0;padding:0;border:0}
-.who label{display:inline-block;margin:0 16px 0 4px;position:relative}
+.who label{position:relative}
+.who{display:flex;flex-wrap:wrap;gap:18px;padding:0 4px!important}
+.who legend{margin-left:-4px}
 .who input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 .who span{display:block;--line:var(--cream-soft);padding:9px 18px 11px;background:var(--wood);box-shadow:0 -4px var(--line),0 4px var(--line),-4px 0 var(--line),4px 0 var(--line)}
 .who input:checked+span{--line:var(--gold-deep);background:var(--gold);color:var(--ink)}
 .who input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+main>.langs{margin:0 0 calc(-1*clamp(20px,5vw,60px));justify-self:end}
+.langs span{padding:5px 12px 7px}
+.sr{position:absolute;width:1px;height:1px;overflow:clip;clip-path:inset(50%)}
 .box{position:relative;max-width:440px;width:100%;justify-self:center;aspect-ratio:625/650;overflow:clip;overflow-clip-margin:20px}
 /* коробка нарисована в точках 625×650, открытка ложится на неё по углам (матрицу считает make.js) */
 #stage{position:absolute;left:0;top:0;width:625px;height:650px;transform-origin:0 0}
@@ -42,11 +46,13 @@ button{cursor:pointer}
 #list{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;align-items:start;padding:0 4px}
 .paper{padding:26px;background:var(--paper);color:var(--ink);box-shadow:0 -4px var(--paper),0 4px var(--paper),-4px 0 var(--paper),4px 0 var(--paper),inset 0 0 0 6px var(--paper),inset 0 0 0 10px var(--rule)}
 #plain{margin-top:28px}
-.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.drop{min-height:44px;padding:0 10px;margin-right:-10px;border:0;background:none;font-size:24px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
+.qtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;margin-bottom:14px}
+.qtop>div:first-child{flex:none}
+.qtop .slots{justify-content:flex-end}
+.drop{min-height:44px;padding:0 10px;margin:4px 0 0 -10px;border:0;background:none;font-size:24px;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px}
 .drop:hover{color:var(--alarm)}
 .f{display:block;margin:0 4px 18px}
-.f span,.for{display:block;margin:0 -4px 8px;font-size:24px;color:var(--ink-soft)}
+.f span{display:block;margin:0 -4px 8px;font-size:24px;color:var(--ink-soft)}
 .f input,.f select{--line:var(--edge);width:100%;height:42px;padding:0 10px;border:0;border-radius:0;background:var(--paper-deep);box-shadow:0 -3px var(--line),0 3px var(--line),-3px 0 var(--line),3px 0 var(--line);text-overflow:ellipsis}
 .f input:hover,.f select:hover{--line:var(--rule)}
 .sel{--line:var(--edge);display:block;position:relative;padding:8px 42px 8px 10px;font-weight:400;background:var(--paper-deep);box-shadow:0 -3px var(--line),0 3px var(--line),-3px 0 var(--line),3px 0 var(--line)}
@@ -59,7 +65,6 @@ button{cursor:pointer}
 .f [aria-invalid=true]{--line:var(--alarm)}
 .paper :focus-visible{outline-color:var(--rule)}
 .two{display:grid;grid-template-columns:minmax(0,1fr)}
-.for{margin:4px 0 10px!important}
 .slots{display:flex;flex-wrap:wrap;gap:16px;padding:0 4px 4px}
 #plain .slots{margin-top:12px}
 .slot{padding:4px;--line:var(--ink);border:0;background:var(--wood);box-shadow:0 -4px var(--line),0 4px var(--line),-4px 0 var(--line),4px 0 var(--line)}
@@ -101,6 +106,9 @@ h1.tiles,h2.tiles{line-height:0}
   .top,#list{grid-template-columns:minmax(0,1fr)}
   .box{max-width:300px;order:-1}
   .top{gap:20px}
+  main>.langs{justify-self:center;margin-bottom:-28px}
+  .langs{gap:13px!important;padding:0!important}
+  .langs span{padding-inline:clamp(3px,2.2vw - 1px,9px)}
   dialog[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100dvh - 24px)}
   .view iframe{min-height:0;height:min(34dvh,300px)}
   .tools{padding:16px;max-height:none}
