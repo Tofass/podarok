@@ -38,7 +38,7 @@ const formOf=i=>FORMS[i][LANGS.indexOf(gift.lang)],flowerOf=i=>FLOWERS[i][2+LANG
 const title=b=>formOf(b.form)+(b.mine.length?': '+b.mine.map(f=>flowerOf(f).toLocaleLowerCase(gift.lang)).join(', '):'');
 function slots(box,ids){
   box.replaceChildren(...ids.map(k=>{
-    const b=gift.set[k],t=el('button',{type:'button',className:'slot',title:title(b),onclick:()=>open(k)});t.setAttribute('aria-label',T.change+title(b));t.dataset.k=k;
+    const b=gift.set[k],t=el('button',{type:'button',className:'slot',title:title(b),onclick:()=>editor(k)});t.setAttribute('aria-label',T.change+title(b));t.dataset.k=k;
     t.append(el('img',{src:looks[Card.token(b)]||`img/form${b.form}.webp`,alt:'',width:72,height:104}));return t;
   }));
 }
@@ -129,7 +129,7 @@ $('copy').onclick=async()=>{
   if(!ok)try{await navigator.clipboard.writeText(f.value);ok=true}catch{f.select();try{ok=document.execCommand('copy')}catch{}}
   $('state').textContent=ok?T.copied:T.byhand;
 };
-$('look').onclick=()=>{const c=code();if(c)window.open(full(c),'_blank')};
+$('look').onclick=()=>{const c=code();if(!c)return;const url=full(c);if(!window.open(url,'_blank'))location.href=url};
 $('link').onfocus=()=>$('link').select();
 
 /* ---------- сборка букета ---------- */
@@ -153,7 +153,7 @@ $('flowers').append(...FLOWERS.map((_,i)=>pick(`img/f${i}.webp`,()=>{
   const m=gift.set[at].mine;change({...gift.set[at],mine:m.includes(i)?m.filter(x=>x!==i):[...m,i].slice(-3)}); // четвёртый вытесняет первый
 })));
 $('usual').onclick=()=>change({...gift.set[at],mine:[]});
-function open(k){at=k;press();$('edit').showModal();if($('peek').src)show();else $('peek').src=(location.protocol==='file:'?'g/index.html':'g/')+'#peek'}
+function editor(k){at=k;press();$('edit').showModal();if($('peek').src)show();else $('peek').src=(location.protocol==='file:'?'g/index.html':'g/')+'#peek'}
 $('done').onclick=()=>$('edit').close();
 $('edit').onclick=e=>{if(e.target===$('edit'))$('edit').close()};
 $('edit').onclose=()=>{const k=at;draw();document.querySelector(`.slot[data-k="${k}"]`)?.focus()};
