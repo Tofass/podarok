@@ -42,7 +42,9 @@ body{background:none;font-family:var(--body);color:var(--cream)}
 #said{margin:16px 0 0;min-height:1.4em;font-size:24px;line-height:1.2}
 #said.yes{color:var(--good)}
 /* в углу, чтобы не закрывала букеты */
-#more{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));white-space:nowrap;min-height:44px;padding:8px 14px 12px;
+#ends{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:row-reverse;align-items:flex-end;gap:24px;pointer-events:none}
+#ends .btn{pointer-events:auto}
+#more{white-space:nowrap;min-height:44px;padding:8px 14px 12px;
   opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
 #more.in{opacity:1;transform:none}
 /* конверт: на телефоне под букетами, на широком экране в левом углу */
@@ -62,13 +64,28 @@ body{background:none;font-family:var(--body);color:var(--cream)}
 #letter-text{margin:0 0 26px;font-size:24px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:pretty}
 #letter .btn{display:block;margin:0 auto}
 #letter :focus-visible{outline-color:var(--rule);outline-offset:6px}
+/* «В сторис» появляется вместе с «Сделать свой подарок»: на телефоне над ней, на широком экране слева; конверт на телефоне уступает место */
+#to-story{white-space:nowrap;min-height:44px;padding:8px 14px 12px;--gold:var(--paper);--gold-hot:#fff;--gold-deep:var(--edge);
+  visibility:hidden;opacity:0;transform:translateY(16px);transition:opacity .6s .2s,transform .6s .2s}
+#more.in~#to-story{visibility:visible;opacity:1;transform:none}
+#story{max-width:calc(100% - 24px);max-height:calc(100% - 16px);margin:auto;padding:8px;border:0;background:none;color:var(--cream);text-align:center;font-size:24px;line-height:1.15;overflow:auto}
+#story::backdrop{background:var(--night);opacity:.85}
+#story[open]{animation:rise .4s ease-out}
+#story img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 130px);margin:0 auto 22px;box-shadow:0 -4px var(--gold),0 4px var(--gold),-4px 0 var(--gold),4px 0 var(--gold)}
+#story p{max-width:340px;margin:0 auto 18px}
+#story:has(p:not([hidden])) img{max-height:calc(100dvh - 205px)}
+#story div{display:flex;justify-content:center;gap:20px;padding-bottom:6px}
+#story-close{--gold:var(--paper);--gold-hot:#fff;--gold-deep:var(--edge)}
 [hidden]{display:none!important}
 @media(orientation:portrait){ /* на телефоне лента сверху, вопрос под ней */
   #ask{top:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,20px)}
   #ask.in{transform:translate(-50%,0)}
-  #mail{left:0;right:0;width:fit-content;margin:auto;bottom:calc(78px + env(safe-area-inset-bottom))}
+  #mail{left:50%;translate:-50%;width:max-content;bottom:calc(78px + env(safe-area-inset-bottom));transition:opacity .6s,transform .6s,left .6s,translate .6s}
+  #mail:has(~#ends .in){left:10px;translate:0}
+  #mail:has(~#ends .in) span{position:absolute;opacity:0} /* подпись уже видели, рядом с кнопкой ей тесно */
+  #ends{flex-direction:column-reverse}
 }
-@media(prefers-reduced-motion:reduce){#ask,#more,#mail{transition:none}#mail.in:not(.open) canvas,#letter[open]{animation:none}}
+@media(prefers-reduced-motion:reduce){#ask,#more,#mail,#to-story{transition:none}#mail.in:not(.open) canvas,#letter[open],#story[open]{animation:none}}
 </style>
 </head>
 <body>
@@ -82,8 +99,12 @@ body{background:none;font-family:var(--body);color:var(--cream)}
 </section>
 <button type="button" id="mail" hidden><canvas id="envelope" width="26" height="30" aria-hidden="true"></canvas><span id="mail-say"></span></button>
 <dialog id="letter" aria-labelledby="letter-h"><div id="sheet"><h2 id="letter-h" tabindex="-1" autofocus></h2><p id="letter-text"></p><button type="button" id="letter-close" class="btn"></button></div></dialog>
+<div id="ends">
 <a id="more" class="btn" href="../" hidden>Сделать свой подарок</a>
-<script src="../words.js?v=9"></script>
+<button type="button" id="to-story" class="btn"></button>
+</div>
+<dialog id="story" aria-labelledby="to-story"><img id="story-pic"><p id="story-say" hidden></p><div><button type="button" id="story-go" class="btn"></button><button type="button" id="story-close" class="btn"></button></div></dialog>
+<script src="../words.js?v=10"></script>
 <script src="../questions.js?v=5"></script>
 <script src="../flowers.js?v=5"></script>
 <script src="../short.js?v=5"></script>
@@ -101,6 +122,8 @@ addEventListener('hashchange',()=>location.reload()); // в той же вкла
 <script src="gift.js?v=5"></script>
 <script src="mail.js?v=6"></script>
 <script src="quiz.js?v=6"></script>
-<script src="ring.js?v=5"></script>
+<script src="ring.js?v=6"></script>
+<script src="../mosaic.js?v=5"></script>
+<script src="story.js?v=1"></script>
 </body>
 </html>

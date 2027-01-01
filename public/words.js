@@ -13,6 +13,7 @@ const WORDS_OF={
     edit:'Собери букет',form:'Форма',flowers:'Цветы, до трёх видов',done:'Готово',usual:'Сбросить',peek:'Как выглядит букет',
     nobody:'Для тебя',open:s=>`Подарочная коробка с открыткой «${s}». Нажми, чтобы открыть`,ring:'Букеты из признаний в любви',love:'я тебя люблю ♥',
     of:(a,b)=>`Вопрос ${a} из ${b}`,yes:['Верно!','Именно так!','В точку!','Ну конечно!','Так и есть!'],no:['Почти! Попробуй ещё раз','Нет, но ты уже близко','Не то. Подумай ещё'],more:'Сделать свой подарок',
+    story:'В сторис',gotten:'Мне подарили букеты',yours:'Собери такой же подарок:',share:'Поделиться',save:'Скачать',hold:'Если не сработало, подержи картинку пальцем и сохрани.',pic:'Картинка: букеты вокруг сердца и адрес сайта',
   },
   tr:{
     title:'Sorulu buket hediye et',h1:'Doğru cevaba bir buket',lead:'Hediyenin yazısını yaz, ikiniz hakkında sorular sor ve bağlantıyı gönder.',
@@ -27,6 +28,7 @@ const WORDS_OF={
     edit:'Buketi hazırla',form:'Şekil',flowers:'Çiçekler, en fazla üç çeşit',done:'Tamam',usual:'Sıfırla',peek:'Buketin görünümü',
     nobody:'Senin için',open:s=>`Üzerinde «${s}» yazan hediye kutusu. Açmak için dokun`,ring:'Aşk sözlerinden buketler',love:'seni seviyorum ♥',
     of:(a,b)=>`Soru ${a} / ${b}`,yes:['Doğru!','Aynen öyle!','Tam isabet!','Tabii ki!','Bildin!'],no:['Az kaldı! Bir daha dene','Hayır, ama yaklaştın','Değil. Biraz daha düşün'],more:'Sen de hediye hazırla',
+    story:'Hikâyede paylaş',gotten:'Bana buketler geldi',yours:'Sen de böyle bir hediye hazırla:',share:'Paylaş',save:'İndir',hold:'Olmadıysa resme basılı tutup kaydet.',pic:'Resim: kalbin etrafında buketler ve sitenin adresi',
   },
   en:{
     title:'Send bouquets with questions',h1:'Bouquets for right answers',lead:'Write the label, ask questions about the two of you and send the link.',
@@ -41,6 +43,7 @@ const WORDS_OF={
     edit:'Build a bouquet',form:'Shape',flowers:'Flowers, up to three kinds',done:'Done',usual:'Reset',peek:'Bouquet preview',
     nobody:'For you',open:s=>`Gift box with a card that says “${s}”. Tap to open`,ring:'Bouquets made of love notes',love:'i love you ♥',
     of:(a,b)=>`Question ${a} of ${b}`,yes:['Correct!','Exactly!','Spot on!','Of course!','That’s it!'],no:['Almost! Try again','No, but you are close','Not that one. Think again'],more:'Make your own gift',
+    story:'Share to story',gotten:'I got bouquets',yours:'Make a gift like this:',share:'Share',save:'Download',hold:'If that didn’t work, press and hold the picture to save it.',pic:'Picture: bouquets around a heart and the site address',
   },
 };
 const LANGS=Object.keys(WORDS_OF);

@@ -504,8 +504,8 @@ function string(){ // расставить буквы ровно по длине
 /* ---------- раскладка на экране ---------- */
 let W,H,D,L={}; // L — где лента и сердце; fu и big — размер, при котором букет или сердце занимают весь экран
 const beside=1/1.45,behind=1/1.9; // размер букета сбоку и сзади
-function resize(){
-  D=clamp(devicePixelRatio||1,2,3);W=innerWidth;H=innerHeight;
+function resize(w=innerWidth,h=innerHeight,d=clamp(devicePixelRatio||1,2,3)){
+  D=d;W=w;H=h;
   cv.width=round(W*D);cv.height=round(H*D);
   // спереди букеты крупнее, сзади мельче и выше; между ними остаётся место сердцу
   // на узком экране круг не вытягивается вверх, а остаётся круглым
@@ -555,8 +555,8 @@ const spotOf=i=>{ // где букет на ленте
   const a=belt.a+whirl()+items[i].pos*2*PI/N,u=cos(a),s=1/(1+.45*(1-u));
   return {x:L.x+L.A*sin(a)*sqrt(s),y:L.y+L.B*u,u:L.u*s,z:u,a};
 };
-function frame(now){
-  requestAnimationFrame(frame);
+function frame(now){requestAnimationFrame(frame);render(now)}
+function render(now,all){ // all — перерисовать все букеты сразу, а не по несколько за кадр
   if(PEEK&&!items[0].due)return;
   if(!t0)t0=last=now;
   const real=(now-last)/1000,dt=min(real,.05),bloom=min(real,.4),time=(now-t0)/1000;last=now;
@@ -603,7 +603,7 @@ function frame(now){
   if(main&&main.ready&&(lag<26||odd%2||!main.staged)){
     pose(main.b,!!main.b.fine,stage,stage,stage.row,stage.col,main.T,v.yaw+main.yaw*(1-away)+(calm?0:SWAY*sin(phase)*away),v.pitch+.03*sin(phase*1.7)*away,air+main.i);main.staged=true;
   }
-  let left=lag<20?4:lag<28?3:2;
+  let left=all?N-1:lag<20?4:lag<28?3:2;
   const redraw=o=>{left--;pose(o.b,false,slot,o,slot.row,slot.col,o.T,o.yaw,TILT,air+o.i);o.shown=true;o.still=belt.a};
   const wait=items.filter(o=>o!==main&&o.ready&&o.alpha>.01);
   for(const o of wait)if(!o.shown&&left>-2)redraw(o);
@@ -685,6 +685,14 @@ function portrait(){ // снимок букета без пустых полей
   for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>90){a=min(a,x);r=max(r,x);b=min(b,y);t=max(t,y)}
   if(r<=a)return c.toDataURL('image/webp',.85);
   const o=document.createElement('canvas'),s=min(1,210/(t-b));o.width=(r-a)*s;o.height=(t-b)*s;o.getContext('2d').drawImage(c,a,b,r-a,t-b,0,0,o.width,o.height);return o.toDataURL('image/webp',.85);
+}
+// Вся лента с сердцем на прозрачном холсте w×h точек: её кладут на картинку для сторис. На экране при этом ничего не меняется
+function still(w,h,d){
+  const was=[{...zoom},{...belt},{...view3},target,away,lag,heart.yaw,heart.pitch],c=document.createElement('canvas'),turn=2*PI/N;c.width=w*d;c.height=h*d;
+  Object.assign(zoom,{k:1,x:0,y:0,K:1,X:0,Y:0});target=-1;belt.a=round(belt.a/turn)*turn;heart.yaw=.2;heart.pitch=.08; // один букет ровно спереди, сердце лицом
+  try{resize(w,h,d);render(last,true);c.getContext('2d').drawImage(cv,0,0)}
+  finally{Object.assign(zoom,was[0]);Object.assign(belt,was[1]);Object.assign(view3,was[2]);[,,,target,away,lag,heart.yaw,heart.pitch]=was;resize();render(last,true)}
+  return c;
 }
 function beat(dt,time,bloom){
   const h=heart;h.T+=calm?9:bloom;

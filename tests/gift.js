@@ -17,6 +17,12 @@ const {serve,browser,demo,QUESTIONS,RIGHT,check,finish}=require('./lib'),[,,l='r
     await p.click('#mail');await p.waitForSelector('#letter[open]');await p.waitForTimeout(600);await snap('letter');check(tag+' письмо дошло',await p.textContent('#letter-text')===letter);await p.click('#letter-close');
   }
   await p.waitForSelector('#more.in',{timeout:60000});if(!letter)check(tag+' без письма нет конверта',await p.isHidden('#mail'));await p.waitForTimeout(800);await snap(3);check(tag+' графика без ошибок',await p.evaluate('gl.getError()')===0);
+  if(w<600){ // на широком экране без видеокарты это слишком долго, а код тот же
+    await p.evaluate(()=>{navigator.canShare=()=>true;navigator.share=async d=>{window.shared=d}});const spot='[cv.width,cv.height,W,H,zoom.k,target]+""',was=await p.evaluate(spot);
+    await p.click('#to-story');await p.waitForSelector('#story[open]',{timeout:40000});await p.waitForTimeout(500);await snap('story');await p.click('#story-go');
+    check(tag+' картинка для сторис уходит в «Поделиться»',await p.evaluate(async()=>{const f=shared.files[0],b=await createImageBitmap(f);return Object.keys(shared)+f.type+b.width+b.height})==='filesimage/jpeg10801920');
+    await p.click('#story-close');check(tag+' после картинки экран прежний',await p.evaluate(spot)===was&&await p.evaluate('gl.getError()')===0);
+  }
   await p.click('#more');await p.waitForSelector('#list li');check(tag+' возврат в меню на том же языке',p.url().endsWith('/#'+l));
   await b.close();finish();
 })().catch(e=>{console.log(tag,e.message);process.exit(1)});
