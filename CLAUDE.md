@@ -32,6 +32,8 @@
 - Письмо хранится в первой строке подарка после надписи, строки через табуляцию (`card.js`). Если добавляешь новое поле, подарок без него должен записываться точно как раньше.
 - Скрипты общие на страницу, без модулей: функция с именем `open`, `name`, `stop`, `close` и подобным подменит браузерную. Так и сломалась кнопка просмотра.
 - Копирование: Safari разрешает его только сразу после нажатия, поэтому в буфер отдаётся обещание, а не готовый текст.
+- Счётчики (`count.js`, таблица `counts`): на сервер уходит только название, в базе только день и число. Ничего о посетителе или подарке туда не добавлять. Считается лишь подарок по короткой ссылке (`window.GIFT`); `#peek`, «Проверить самому», свой подарок в своём браузере и роботы (`navigator.webdriver`, то есть и наши проверки живого сайта) не в счёт. Ошибка счётчика не должна мешать подарку.
+- Числа на `/stats`, пароль лежит в Cloudflare секретом `STATS_PASSWORD` (не короче 12 знаков). В репозиторий его не писать, чужим числа не показывать.
 - Номер подарка в базе (`gifts.id`) выдаёт `worker.js`. Если база недоступна, меню отдаёт длинную ссылку `/g/#…`, она работает без базы.
 - Поменял файл из `public/` — подними его `?v=` в обоих `index.html` и в `worker.js` (страница 404).
 
@@ -41,7 +43,8 @@
 
 - `node tests/card.js` — запись подарка в строку и чтение;
 - `node tests/menu.js ru 390 780` — меню;
-- `node tests/gift.js ru 390 780 - <папка>` — весь путь, со снимками в папку.
+- `node tests/gift.js ru 390 780 - <папка>` — весь путь, со снимками в папку;
+- `node tests/count.js <папка>` — счётчики и `/stats` на настоящем `worker.js` с временной базой; нужен wrangler, поэтому в `run.sh` не входит.
 
 После выкладки то же на живом сайте: `node tests/gift.js ru 390 780 https://podarok.to-ffaass.workers.dev`. Эта проверка кладёт в базу настоящий подарок: возьми номер из ссылки и удали его из `podarok-db` (`DELETE FROM gifts WHERE id='…'`). Чужие записи не читать и не удалять.
 
@@ -75,7 +78,7 @@
    async()=>{if((await cloudflare.request({method:'GET',path:`/accounts/${accountId}/workers/subdomain`})).result.subdomain!=='to-ffaass')return 'НЕ ТОТ АККАУНТ';
    const P=`/accounts/${accountId}/workers/scripts/podarok`,raw=await cloudflare.request({method:'GET',path:P}),t=typeof raw==='string'?raw:new TextDecoder().decode(raw);
    const code=t.slice(t.indexOf('// Короткие ссылки'),t.lastIndexOf('\n};')+4);if(!code.includes('export default'))return 'код не найден';
-   const metadata={main_module:'worker.js',compatibility_date:'2026-12-01',bindings:[{type:'d1',name:'DB',id:'5a361721-0105-42f8-8243-142db9ad089f'},{type:'assets',name:'ASSETS'},{type:'ratelimit',name:'LIMIT',namespace_id:'74101',simple:{limit:20,period:60}}],observability:{enabled:true},assets:{jwt:'ВТОРОЙ КЛЮЧ',config:{}}};
+   const metadata={main_module:'worker.js',keep_bindings:['secret_text'],compatibility_date:'2026-12-01',bindings:[{type:'d1',name:'DB',id:'5a361721-0105-42f8-8243-142db9ad089f'},{type:'assets',name:'ASSETS'},{type:'ratelimit',name:'LIMIT',namespace_id:'74101',simple:{limit:20,period:60}}],observability:{enabled:true},assets:{jwt:'ВТОРОЙ КЛЮЧ',config:{}}};
    const f=new FormData();f.append('metadata',new Blob([JSON.stringify(metadata)],{type:'application/json'}));f.append('worker.js',new Blob([code],{type:'application/javascript+module'}),'worker.js');
    return (await cloudflare.request({method:'PUT',path:P,body:f})).success}
    ```

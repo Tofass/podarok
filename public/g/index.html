@@ -109,19 +109,21 @@ body{background:none;font-family:var(--body);color:var(--cream)}
 <script src="../flowers.js?v=5"></script>
 <script src="../short.js?v=5"></script>
 <script src="../card.js?v=6"></script>
+<script src="../count.js?v=1"></script>
 <script>
 if(location.hash==='#peek'){document.documentElement.style.background='none';document.querySelector('.rays').remove()}
 const TEXT=WORDS_OF[Card.gift.lang],more=document.getElementById('more');
 document.documentElement.lang=Card.gift.lang;document.title=Card.gift.label;
 document.getElementById('c').setAttribute('aria-label',TEXT.open(Card.gift.label));
 more.textContent=TEXT.more;more.href=(location.protocol==='file:'?'../index.html':'../')+'#'+Card.gift.lang;
+Count.gift('open');more.addEventListener('click',()=>Count.gift('more'));
 addEventListener('hashchange',()=>location.reload()); // в той же вкладке открыли другую ссылку
 </script>
 <script src="../heart.js?v=2"></script>
 <script src="bouquets.js?v=2"></script>
 <script src="gift.js?v=5"></script>
 <script src="mail.js?v=6"></script>
-<script src="quiz.js?v=6"></script>
+<script src="quiz.js?v=7"></script>
 <script src="ring.js?v=6"></script>
 <script src="../mosaic.js?v=5"></script>
 <script src="story.js?v=1"></script>
