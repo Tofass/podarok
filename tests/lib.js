@@ -8,7 +8,7 @@ const doc={fonts:{load:async()=>{}},createElement:()=>({getContext:()=>({scale()
 const {Card,QUESTIONS}=new Function('location','document','window',src+';return {Card,QUESTIONS}')({hash:''},doc,{});
 const RIGHT={ru:['В кафе у метро','Ты','В парк','Мы сами её придумали','Улыбка','Малыш','Пиццу','Сериалы','В Японию','Летом'],tr:['Kafede','Sen','Parka','Aşkın Olayım','Gülüşün','Bebeğim','Pizza','Dizi','İtalya’ya','Yazın'],en:['At a cafe','You','To the park','Perfect','Your smile','Baby','Pizza','Series','To Japan','In summer']};
 const LABEL={ru:'Для Алины',tr:'Canım Zeynep’e',en:'To my dear Olivia'};
-exports.demo=l=>({label:LABEL[l],to:'her',lang:l,set:Card.USUAL,quiz:RIGHT[l].map((r,i)=>({ask:QUESTIONS[l][i][0],right:r,wrong:QUESTIONS[l][i].slice(1,3)}))});
+exports.demo=l=>({label:LABEL[l],to:'her',lang:l,set:Card.USUAL,quiz:RIGHT[l].map((r,i)=>({ask:QUESTIONS[l][i][0],right:r,wrong:QUESTIONS[l][i].slice(1,3)})),letter:''});
 Object.assign(exports,{Card,QUESTIONS,RIGHT});
 let bad=0;exports.check=(name,ok,more='')=>{console.log(ok?'ok  ':'FAIL',name,ok?'':more);if(!ok)bad=1};
 exports.finish=()=>process.exit(bad);

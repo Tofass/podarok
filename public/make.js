@@ -94,9 +94,14 @@ function dress(){ // вся страница на языке подарка
   document.querySelectorAll('[name=lang]').forEach(r=>r.checked=r.value===l);
   say(document);$('label').placeholder=T.sample;$('stage').firstElementChild.alt=T.box;$('peek').title=T.peek;
   [...$('forms').children].forEach((b,i)=>{b.title=formOf(i);b.setAttribute('aria-label',b.title)});[...$('flowers').children].forEach((b,i)=>{b.title=flowerOf(i);b.setAttribute('aria-label',b.title)});
-  draw();write();tiles();
+  draw();write();tiles();room();
 }
 addEventListener('hashchange',()=>{const l=inHash();if(l&&l!==gift.lang)translate(l)});
+
+/* ---------- письмо ---------- */
+const room=()=>{$('room').textContent=T.room([...Card.cleanLetter(gift.letter)].length,Card.LETTER)};
+$('letter').maxLength=Card.LETTER;$('letter').value=gift.letter=gift.letter||'';
+$('letter').oninput=()=>{gift.letter=$('letter').value;room();edited()};
 
 /* ---------- ссылка ---------- */
 function edited(){save();$('state').textContent='';$('link').hidden=true}
@@ -160,5 +165,5 @@ $('edit').onclose=()=>{const k=at;draw();document.querySelector(`.slot[data-k="$
 /* ---------- заголовки из плиток ---------- */
 let pixel=false;
 function tiles(){if(pixel)document.querySelectorAll('main h1,main h2').forEach(h=>{h.classList.add('tiles');mosaic(h,T[h.dataset.t],{tile:h.tagName==='H1'?5:3,left:true,room:h.parentNode.clientWidth})})}
-dress();if(named()||gift.quiz.some(q=>q.right))save();
+dress();if(named()||gift.letter||gift.quiz.some(q=>q.right))save();
 document.fonts.load('64px "Press Start 2P"','Яağ').then(f=>{if(f.length){pixel=true;tiles();let w=innerWidth;addEventListener('resize',()=>{if(w!==innerWidth){w=innerWidth;tiles()}})}}).catch(()=>{});

@@ -21,5 +21,5 @@ const Quiz=(()=>{
     }));
     delete box.dataset.done;box.hidden=false;box.offsetWidth;box.classList.add('in');$('what').focus({preventScroll:true});
   }
-  return {on,start(h){hooks=h;ask()},over(){const m=$('more');m.hidden=false;m.offsetWidth;m.classList.add('in')}};
+  return {on,start(h){hooks=h;ask()},over(){const more=()=>{const m=$('more');m.hidden=false;m.offsetWidth;m.classList.add('in')};if(Mail.on)Mail.show(more);else more()}};
 })();

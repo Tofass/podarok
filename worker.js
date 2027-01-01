@@ -8,8 +8,8 @@ async function keep(req,env){
   if(req.method!=='POST')return json({error:'method'},405);
   if(req.headers.get('origin')!==new URL(req.url).origin)return json({error:'origin'},403);
   if(!(await env.LIMIT.limit({key:req.headers.get('cf-connecting-ip')||'?'})).success)return json({error:'slow down'},429);
-  if(+req.headers.get('content-length')>6000)return json({error:'size'},413);
-  const code=await req.text();if(!/^[a-f][\w-]{1,5999}$/.test(code))return json({error:'format'},400);
+  if(+req.headers.get('content-length')>16000)return json({error:'size'},413);
+  const code=await req.text();if(!/^[a-f][\w-]{1,15999}$/.test(code))return json({error:'format'},400);
   for(let i=0;i<4;i++){
     const id=newId(),r=await env.DB.prepare('INSERT INTO gifts (id,code,made) VALUES (?,?,?) ON CONFLICT DO NOTHING').bind(id,code,Math.floor(Date.now()/1000)).run();
     if(r.meta.changes)return json({id});
